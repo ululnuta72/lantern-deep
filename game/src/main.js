@@ -146,7 +146,11 @@ function movePlayer(dt, sprinting) {
       const want = desiredDir();
       const cell = s.maze.at(p.x, p.y);
       if (want >= 0 && !cell.walls[want]) p.dir = want;
-      else if (p.dir >= 0 && cell.walls[p.dir]) { if (want >= 0) sfx.bump(); p.dir = -1; }
+      else if (p.dir >= 0 && cell.walls[p.dir]) {
+        // A dead end you can feel: one thud, not a machine-gun of bumps.
+        if (want >= 0 && s.time > (s._bumpAt || 0) + 0.35) { s._bumpAt = s.time; sfx.bump(); }
+        p.dir = -1;
+      }
       if (p.dir < 0) break;
       // Commit to the next cell: that is one counted move.
       p.x += DIRS[p.dir].dx; p.y += DIRS[p.dir].dy;

@@ -27,3 +27,13 @@ Then open http://localhost:8080. No build step, no network: plain static files.
 - `screenshots/` — browser renders from the game's `?shot=` scenes in `shots.json`
 
 Licensed under the MIT License.
+
+## Screenshots
+
+![Lantern Deep — Cover](screenshots/1-cover.jpg)
+
+![Lantern Deep — Deep](screenshots/2-deep.jpg)
+
+![Lantern Deep — Gate](screenshots/3-gate.jpg)
+
+![Lantern Deep — Win](screenshots/4-win.jpg)
